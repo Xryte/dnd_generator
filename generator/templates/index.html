@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Генератор D&D</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            margin: 10px;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        .info {
+            background: #e7f3fe;
+            padding: 15px;
+            border-left: 6px solid #2196F3;
+            margin: 20px 0;
+        }
+    </style>
+    <div style="background: #333; color: white; padding: 10px 20px; display: flex; justify-content: space-between;">
+    <div>Генератор D&D</div>
+    <div>
+        {% if user.is_authenticated %}
+            Привет, {{ user.username }}! |
+            <a href="/logout/" style="color: white; margin-left: 10px;">Выйти</a>
+        {% else %}
+            <a href="/login/" style="color: white; margin-right: 15px;">Войти</a>
+            <a href="/register/" style="color: white;">Регистрация</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container">
+
+</div>
+</head>
+<body>
+    <div class="container">
+        <h1>Генератор персонажей для D&D</h1>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="/character/" class="btn">Сгенерировать персонажа</a>
+        </div>
+
+        <div class="info">
+            <h3>Что делает генератор:</h3>
+            <ul>
+                <li>Придумывает случайное имя</li>
+                <li>Выбирает расу (Человек, Эльф и т.д.)</li>
+                <li>Выбирает класс (Воин, Волшебник и т.д.)</li>
+                <li>Генерирует 6 характеристик (от 3 до 18)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
